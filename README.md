@@ -47,10 +47,13 @@
 
 ## 来源与致谢
 
-- 资源整理自 MineBBS 论坛「花雨庭风格 Bedwars 服务端整合包」（[原帖](https://www.minebbs.com/resources/15323/)）。
+- 地图来源：[HYT-Archives 花雨庭关服档案馆](https://github.com/xiao-qiu-qiu/HYT-Archives)（索引表与贡献者名单），QQ 群 637409301。
 - 地图原始设计、建筑与机制版权归**原作者及花雨庭服务器团队**所有。
-- 档案馆参考：[HYT-Archives](https://github.com/xiao-qiu-qiu/HYT-Archives)（索引表与贡献者名单），QQ 群 637409301。
 - 感谢所有关服前参与存图、补档、校对的玩家。
+
+## 相关仓库
+
+- **[bedwars-hyt-index](https://github.com/CinMnya/bedwars-hyt-index)** —— 花雨庭风格 Bedwars 服务端整合包索引（含完整包与服务端 Release）。
 
 ## 声明
 
