@@ -234,7 +234,7 @@
   const cats=document.querySelectorAll('.cat');
   const iconFor={'起床战争':'bedwars','空岛战争':'skywars','休闲游戏':'casual',
     '竞技游戏':'arena','战争':'war','大厅':'lobby'};
-  const REPO='https://github.com/CinMnya/hyt-restore/blob/main/PC/7z/地图/';
+  const REPO='https://raw.githubusercontent.com/CinMnya/hyt-restore/main/PC/zip/地图/';
   cats.forEach(card=>{
     card.addEventListener('click',()=>{
       const cat=card.dataset.cat;
@@ -248,8 +248,8 @@
       for(const [sub,names] of Object.entries(subs)){
         html+=`<div class="map-sub"><b>${sub} (${names.length})</b><div class="map-grid">`;
         names.forEach(n=>{
-          const url=REPO+encodeURIComponent(cat)+'/'+encodeURIComponent(sub)+'/'+encodeURIComponent(n)+'.7z';
-          html+=`<a class="map-item" href="${url}" target="_blank"><img src="assets/icons/${iconFor[cat]}.png" alt=""><span>${n}</span></a>`;
+          const url=REPO+encodeURIComponent(cat)+'/'+encodeURIComponent(sub)+'/'+encodeURIComponent(n)+'.zip';
+          html+=`<a class="map-item" href="${url}" download><img src="assets/icons/${iconFor[cat]}.png" alt=""><span>${n}</span></a>`;
         });
         html+='</div></div>';
       }
