@@ -95,6 +95,26 @@
   .file .meta{flex:1}
   .file .meta b{display:block;font-size:.96rem;color:#000}
   .file .ar{color:#000;font-weight:800}
+  .query-box{max-width:640px;margin:0 auto;background:#fff;border:2px solid var(--line);padding:26px}
+  .query-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .query-row select,.query-row input{
+    font-family:inherit;font-size:.95rem;color:#000;background:#fff;
+    border:2px solid var(--line);border-radius:0;padding:10px 12px;outline:none;
+  }
+  .query-row select{flex:0 0 170px}
+  .query-row input{flex:1;min-width:180px}
+  .query-btn{
+    font-family:inherit;font-size:.95rem;font-weight:700;color:#fff;
+    background:#d9638c;border:2px solid #d9638c;border-radius:0;
+    padding:10px 22px;cursor:pointer;
+  }
+  .query-result{
+    border:2px solid var(--line);background:#fdf7f0;padding:14px 16px;
+    font-size:1rem;color:#000;word-break:break-all;display:none;
+  }
+  .query-result.show{display:block}
+  .query-tip{font-size:.85rem;color:#000;margin-top:14px;line-height:1.8}
+  .query-tip a{color:#000}
   footer{background:#332a3c;color:#fff;padding:44px 24px 28px;text-align:center}
   footer .inner{max-width:900px;margin:0 auto}
   footer h3{color:#fff;margin-bottom:12px}
@@ -175,6 +195,34 @@
   </div>
 </section>
 
+<section id="query">
+  <div class="sec-head">
+    <h2>战绩查询</h2>
+    <p>生成幻梦指令，复制到 QQ 里发给幻梦即可查询停服前的历史战绩</p>
+  </div>
+  <div class="query-box">
+    <div class="query-row">
+      <select id="qMode">
+        <option value="bw">起床战争</option>
+        <option value="sw">空岛战争</option>
+        <option value="bwxp">无限火力</option>
+        <option value="kb">职业战争</option>
+        <option value="ww">狼人杀</option>
+        <option value="bwa">起床分析</option>
+        <option value="swa">空岛分析</option>
+      </select>
+      <input id="qId" type="text" placeholder="输入游戏 ID" autocomplete="off">
+      <button class="query-btn" id="qBtn">生成指令</button>
+    </div>
+    <div class="query-result" id="qResult"></div>
+    <div class="query-tip">
+      使用方法：选玩法并输入完整游戏 ID，点生成指令后复制，粘贴到 QQ 私聊幻梦或在有幻梦的群里有效 @幻梦 发送。<br>
+      注意 ID 的大小写 中文 数字和下划线需与当时完全一致。幻梦的数据是关服前保存的最后记录，只有 2021 至 2024 年间查询过的 ID 才有数据。<br>
+      幻梦官方群 <a href="https://qun.qq.com/universal-share/share?ac=1&amp;authKey=YoPyfhXjCgcMFY213EIiJm1a8oLejwS3H8ey3axP0B1vJlaf7zdy5jxZexeZ3M%2BQ&amp;busi_data=eyJncm91cENvZGUiOiI2Mzc0MDkzMDEiLCJ0b2tlbiI6IkljSG9BMWtSSHZ5aHBpektRSExibEwzd1JQdFpyQVgrQlZQZnlQTWdaQUoycEpqOGpxMVBJN0hDclN6QitPOVIiLCJ1aW4iOiIzNjk1ODAxNTQyIn0%3D&amp;data=A7o4qLNEYBm1fM1_I1p2JZqwhnlIH5KeFsDxn7dD32ayHuv6nmoK5ssucKBARq4lkc5bc032Pq3ye0_oH6lKQg&amp;svctype=4&amp;tempid=h5_group_info" target="_blank">点击加入</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="inner">
     <h3>花雨庭地图合集</h3>
@@ -210,6 +258,23 @@
   const iconFor={'起床战争':'bedwars','空岛战争':'skywars','休闲游戏':'casual',
     '竞技游戏':'arena','战争':'war','大厅':'lobby'};
   const REPO='https://raw.githubusercontent.com/CinMnya/hyt-restore/main/PC/zip/地图/';
+  const qMode=document.getElementById('qMode');
+  const qId=document.getElementById('qId');
+  const qBtn=document.getElementById('qBtn');
+  const qResult=document.getElementById('qResult');
+  qBtn.addEventListener('click',()=>{
+    const id=qId.value.trim();
+    if(!id){ qResult.textContent='请先输入游戏 ID'; qResult.classList.add('show'); return; }
+    const cmd='/hyt '+qMode.value+' '+id;
+    qResult.textContent=cmd;
+    qResult.classList.add('show');
+    const range=document.createRange();
+    range.selectNodeContents(qResult);
+    const sel=window.getSelection();
+    sel.removeAllRanges(); sel.addRange(range);
+    try{ document.execCommand('copy'); qResult.textContent=cmd+'  （已复制）'; }
+    catch(e){ qResult.textContent=cmd+'  （请手动复制）'; }
+  });
   cats.forEach(card=>{
     card.addEventListener('click',()=>{
       const cat=card.dataset.cat;
