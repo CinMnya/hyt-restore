@@ -3,6 +3,8 @@
 > 花雨庭关服前留存的小游戏地图合集，共 **150 张地图**，涵盖起床战争、空岛战争、休闲游戏、竞技游戏、战争、大厅等全部玩法。
 > 仅供个人学习、研究与怀旧，**请勿用于商业用途**。
 
+> 🌸 **项目主页**：[cinmnya.github.io/hyt-restore](https://cinmnya.github.io/hyt-restore/)
+
 ## 快速下载
 
 **[👉 前往 Releases 页面下载完整地图合集](https://github.com/CinMnya/hyt-restore/releases/tag/HYT1.0)**
